@@ -71,10 +71,10 @@ app.listen(8080, () => {
   console.log("listening to port no 8080");
 });
 
-// //Home Route
-// app.get("/", (req, res) => {
-//   res.send("root is working");
-// });
+//Home Route
+app.get("/", (req, res) => {
+  res.redirect("/listings");
+});
 
 app.use(session(sessionOptions));
 app.use(flash());
