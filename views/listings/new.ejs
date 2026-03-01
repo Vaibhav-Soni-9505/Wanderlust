@@ -1,0 +1,177 @@
+<% layout("./layouts/boilerplate.ejs") %>
+<body>
+  <div class="row mt-3">
+    <div class="col-8 offset-2">
+      <h3>Create New Listing</h3>
+      <form
+        method="post"
+        action="/listings"
+        novalidate
+        class="needs-validation"
+        enctype="multipart/form-data"
+      >
+        <div class="mb-3">
+          <label for="title" class="form-label">Title</label>
+          <input
+            type="text"
+            name="listing[title]"
+            placeholder="enter title"
+            class="form-control"
+            required
+          />
+          <div class="valid-feedback">Title looks good</div>
+        </div>
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea
+            type="text"
+            name="listing[description]"
+            placeholder="enter description"
+            class="form-control"
+            required
+          ></textarea>
+          <div class="invalid-feedback">Description should be valid</div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Upload Images (Max 5)</label>
+
+          <input
+            type="file"
+            name="listing[images]"
+            class="form-control"
+            multiple
+            accept="image/*"
+            id="imageUpload"
+            required
+          />
+
+          <div class="text-danger mt-2" id="imageError"></div>
+
+          <div id="previewContainer" class="d-flex flex-wrap gap-2"></div>
+
+          <div class="invalid-feedback">Image is required</div>
+        </div>
+        <div class="row">
+          <div class="mb-3 col-md-4">
+            <label for="price" class="form-label">Price</label>
+            <input
+              type="String"
+              name="listing[price]"
+              placeholder="enter price"
+              class="form-control"
+              required
+            />
+            <div class="invalid-feedback">Price should be valid</div>
+          </div>
+          <div class="mb-3 col-md-8">
+            <label for="location" class="form-label">Location</label>
+            <input
+              type="text"
+              name="listing[location]"
+              placeholder="enter location"
+              class="form-control"
+              required
+            />
+            <div class="invalid-feedback">Location should be valid</div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="country" class="form-label">Country</label>
+          <input
+            type="text"
+            name="listing[country]"
+            placeholder="enter country"
+            class="form-control"
+            required
+          />
+          <div class="invalid-feedback">Country should be valid</div>
+        </div>
+        <button class="btn btn-dark add-btn mt-3" id="submitBtn">
+          Add New Listing
+        </button>
+
+        <div id="loader" class="mt-3 text-center" style="display: none">
+          <div class="spinner-border text-danger" role="status"></div>
+          <p class="mt-2">Uploading images... Please wait ⏳</p>
+        </div>
+      </form>
+    </div>
+  </div>
+  <br />
+  <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
+
+  <script>
+    const imageInput = document.getElementById("imageUpload");
+    const previewContainer = document.getElementById("previewContainer");
+    const errorDiv = document.getElementById("imageError");
+
+    imageInput.addEventListener("change", async () => {
+      const files = imageInput.files;
+
+      previewContainer.innerHTML = "";
+      errorDiv.innerText = "";
+
+      if (files.length > 5) {
+        errorDiv.innerText = "You can upload maximum 5 images only.";
+        imageInput.value = "";
+        return;
+      }
+
+      const compressedFiles = [];
+
+      for (let file of files) {
+        const options = {
+          maxSizeMB: 0.4,
+          maxWidthOrHeight: 1600,
+          useWebWorker: true,
+        };
+
+        try {
+          const compressed = await imageCompression(file, options);
+
+          const newFile = new File([compressed], file.name, {
+            type: compressed.type,
+          });
+
+          compressedFiles.push(newFile);
+
+          const reader = new FileReader();
+
+          reader.onload = (e) => {
+            const img = document.createElement("img");
+            img.src = e.target.result;
+            img.style.width = "120px";
+            img.style.height = "90px";
+            img.style.objectFit = "cover";
+            img.classList.add("rounded");
+
+            previewContainer.appendChild(img);
+          };
+
+          reader.readAsDataURL(newFile);
+        } catch (err) {
+          console.log(err);
+        }
+      }
+
+      const dataTransfer = new DataTransfer();
+
+      compressedFiles.forEach((file) => {
+        dataTransfer.items.add(file);
+      });
+
+      imageInput.files = dataTransfer.files;
+    });
+
+    const form = document.querySelector("form");
+    const loader = document.getElementById("loader");
+    const submitBtn = document.getElementById("submitBtn");
+
+    form.addEventListener("submit", () => {
+      loader.style.display = "block";
+      submitBtn.disabled = true;
+      submitBtn.innerText = "Uploading...";
+    });
+  </script>
+</body>

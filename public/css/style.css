@@ -1,0 +1,219 @@
+/* ================= BODY LAYOUT ================= */
+
+body {
+display: flex;
+flex-direction: column;
+min-height: 100vh;
+}
+
+.container {
+flex: 1;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+height: 5rem;
+background-color: white;
+}
+
+.ri-compass-line {
+color: #fe424d;
+font-size: 2rem;
+}
+
+.nav-link {
+color: #222 !important;
+}
+
+/* ================= FOOTER ================= */
+
+.f-info {
+height: 8rem;
+width: 100%;
+background-color: #ebebeb;
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-wrap: wrap;
+text-align: center;
+}
+
+.f-info-icons,
+.f-info-brand,
+.f-info-links {
+width: 100%;
+}
+
+.f-info-links a {
+text-decoration: none;
+color: #222;
+margin-right: 0.2rem;
+}
+
+.f-info-links a:hover {
+text-decoration: underline;
+}
+
+.f-info-icons i {
+font-size: 1.5rem;
+margin-right: 1rem;
+}
+
+/* ================= LISTING CARDS ================= */
+
+.listing-card {
+border: none !important;
+margin-bottom: 2rem;
+border-radius: 1rem !important;
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.listing-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.card-img-top {
+border-radius: 1rem !important;
+width: 100% !important;
+height: 250px;
+object-fit: cover;
+transition: transform 0.3s ease;
+}
+
+.card-img-top:hover {
+transform: scale(1.05);
+}
+
+.card-body {
+padding: 0.8rem !important;
+}
+
+.card-body p {
+font-weight: 400 !important;
+}
+
+.listing-link {
+text-decoration: none;
+color: inherit;
+}
+
+/* ================= BUTTONS ================= */
+
+.add-btn,
+.edit-btn {
+background-color: #fe424d !important;
+border: none !important;
+}
+
+.btns {
+display: flex;
+align-items: center;
+justify-content: left;
+gap: 0.5rem;
+}
+
+/* ================= SHOW PAGE IMAGE ================= */
+
+.show-img {
+width: 100%;
+height: 450px;
+object-fit: cover;
+border-radius: 1rem;
+cursor: pointer;
+transition: transform 0.4s ease;
+}
+
+.show-img:hover {
+transform: scale(1.03);
+}
+
+/* ================= CAROUSEL CONTROLS ================= */
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+filter: invert(1);
+}
+
+/* ================= MODAL FULLSCREEN ================= */
+
+.modal-content {
+background: transparent;
+border: none;
+}
+
+.modal img {
+border-radius: 1rem;
+}
+
+/* ================= REVIEWS ================= */
+
+.starability-result {
+margin-bottom: 0.5rem;
+}
+
+/* ================= MAP ================= */
+
+#map {
+height: 400px;
+width: 100%;
+border-radius: 1rem;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+
+
+.show-img {
+    height: 280px;
+}
+
+.card-img-top {
+    height: 200px;
+}
+
+
+}
+
+
+#previewContainer img {
+    transition: transform 0.3s ease;
+}
+
+#previewContainer img:hover {
+    transform: scale(1.05);
+}
+
+
+.image-wrapper {
+    position: relative;
+}
+
+.listing-edit-img {
+    height: 180px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.delete-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+    cursor: pointer;
+    display: none;
+}
+
+.image-wrapper:hover .delete-btn {
+    display: block;
+}

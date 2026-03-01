@@ -1,0 +1,188 @@
+<style>
+  /* Navbar container */
+  .navbar {
+    background-color: #ffffff;
+    padding: 0.6rem 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Brand */
+  .navbar-brand {
+    font-size: 1.6rem;
+    color: #fe424d !important;
+  }
+
+  /* Nav links */
+  .nav-link {
+    font-weight: 500;
+    color: #333 !important;
+    margin-right: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    transition: all 0.25s ease;
+  }
+
+  .nav-link:hover {
+    background-color: rgba(254, 66, 77, 0.1);
+    color: #fe424d !important;
+  }
+
+  /* Search bar */
+  .search-input {
+    border-radius: 25px;
+    padding: 0.45rem 1.2rem;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    min-width: 220px;
+  }
+
+  .search-input:focus {
+    box-shadow: 0 0 0 0.15rem rgba(254, 66, 77, 0.25);
+    border-color: #fe424d;
+  }
+
+  /* Search button */
+  .search-btn {
+    background-color: #fff;
+    color: #fe424d;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 25px;
+    padding: 0.35rem 0.9rem;
+    transition: all 0.25s ease;
+  }
+
+  .search-btn:hover {
+    background-color: #fe424d;
+    color: #fff;
+  }
+
+  /* Auth buttons */
+  .auth-link {
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 25px;
+    padding: 0.35rem 0.9rem;
+    margin-left: 0.4rem;
+    transition: all 0.25s ease;
+  }
+
+  .auth-link:hover {
+    background-color: #fe424d;
+    color: #fff !important;
+    border-color: #fe424d;
+  }
+
+  /* Mobile styles */
+  @media (max-width: 992px) {
+    .navbar-collapse {
+      text-align: center;
+      padding: 1rem 0;
+    }
+
+    .navbar-nav {
+      width: 100%;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .nav-link {
+      width: fit-content;
+      margin: 0.2rem auto;
+    }
+
+    /* Search section */
+    form.d-flex {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      width: 100%;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .search-input {
+      width: 80%;
+      text-align: center;
+    }
+
+    .search-btn {
+      width: 20%;
+      
+    }
+
+    /* Auth buttons */
+    .auth-link {
+      width: fit-content;
+      margin: 0.25rem auto;
+    }
+
+    hr {
+      margin: 0.8rem 0;
+    }
+
+    @media (max-width: 768px) {
+      .auth-container {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+    }
+  }
+</style>
+
+<nav class="navbar navbar-expand-lg border-bottom sticky-top mb-3">
+  <div class="container-fluid">
+    <!-- Brand -->
+    <a class="navbar-brand" href="/listings">
+      <i class="ri-compass-line"></i>
+    </a>
+
+    <!-- Toggle -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNavAltMarkup"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse bg-white p-3" id="navbarNavAltMarkup">
+      <!-- Left Links -->
+      <div class="navbar-nav">
+        <a class="nav-link" href="/listings">Explore</a>
+        <a class="nav-link" href="/listings/new">Add New Listing</a>
+      </div>
+
+      <hr/>
+
+      <!-- Search -->
+      <div class="navbar-nav ms-auto">
+        <form class="d-flex" role="search" action="/listings" method="get">
+          <input
+            class="form-control search-input"
+            type="search"
+            placeholder="Search destination"
+            name="location"
+            value="<%=location%>"
+          />
+          <button class="btn search-btn ms-md-2 mt-md-0" type="submit">
+            <i class="ri-search-2-line"></i>
+          </button>
+        </form>
+      </div>
+
+      <hr/>
+
+      <!-- Auth -->
+      <div class="navbar-nav ms-auto auth-container">
+        <% if(!currUser){ %>
+        <a class="nav-link auth-link" href="/signup"><b>Sign up</b></a>
+        <a class="nav-link auth-link" href="/login"><b>Log in</b></a>
+        <% } %>
+
+        <% if(currUser){ %>
+        <a class="nav-link auth-link" href="/logout"><b>Log out</b></a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>
