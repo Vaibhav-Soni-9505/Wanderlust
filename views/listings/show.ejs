@@ -178,12 +178,14 @@
 
           <p><%= review.comment %></p>
 
-          <form
-            action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"
-            method="post"
-          >
-            <button class="btn btn-sm btn-dark">Delete</button>
-          </form>
+          <% if(currUser && currUser._id.equals(review.author._id)){ %>
+            <form
+              action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"
+              method="post"
+            >
+              <button class="btn btn-sm btn-dark">Delete</button>
+            </form>
+          <%}%>
         </div>
       </div>
       <% } %>
